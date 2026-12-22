@@ -86,7 +86,7 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* ---------- Featured work ---------- */
-.work { background: var(--work); padding-block: 48px 88px; }
+.work { position: relative; margin-top: -2px; background: var(--work); padding-block: 48px 88px; } /* -2px hides a thin seam under the waves */
 .work .wrap { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: clamp(32px, 7vw, 96px); align-items: center; }
 .still { position: relative; display: block; }
 .still img { display: block; width: 100%; height: auto; border: 5px solid #0f1f4a; border-radius: 24px; }
