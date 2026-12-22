@@ -1,1 +1,12 @@
 # Herepon.github.io
+
+Portfolio website of Todsapon Kumnuan: https://herepon.github.io
+
+Plain HTML, CSS and JavaScript, with no build step. Every push to `main` deploys to GitHub Pages through GitHub Actions.
+
+- `index.html`: page content
+- `css/style.css`: colours and layout
+- `js/main.js`: light and dark button
+- `images/`: pictures
+
+Built with Claude.
