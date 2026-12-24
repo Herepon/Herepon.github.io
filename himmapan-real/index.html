@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สังเวียนหิมพานต์ ฉบับสมจริง</title>
+<meta name="claude:search" content="สังเวียนหิมพานต์ เกมต่อสู้ตัวต่อตัวแบบมองข้าง (fighting game, versus fighter) ตัวละครวรรณคดีไทยชุดอวกาศ 10 ตัว นำโดยลูกสิงห์ มีหมัด เตะ กัน ท่าพิเศษ และไม้ตายประจำตัว เล่นโหมดผ่านด่าน ดวลเดี่ยว เอาชีวิตรอด และฝึกซ้อม ใช้ปุ่มสัมผัสบนมือถือหรือคีย์บอร์ด ภาพ 3 มิติสมจริง (realistic 3D)">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0d14">
+<!-- pwa -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="หิมพานต์ 3D">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- /pwa -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="real.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" aria-label="สนามต่อสู้ 3 มิติ"></canvas>
+  <div id="fight" hidden>
+    <div id="stage">
+      <div id="hud">
+        <div class="side a"><canvas class="mug"></canvas><div class="bars"><b class="nm"></b><div class="hp"><i class="red"></i><i class="fill"></i></div><div class="low"><div class="gm"><i></i></div><div class="pips"></div></div></div></div>
+        <div id="mid"><b id="clock">60</b><button id="pause" aria-label="หยุดพัก"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button></div>
+        <div class="side b"><canvas class="mug"></canvas><div class="bars"><b class="nm"></b><div class="hp"><i class="red"></i><i class="fill"></i></div><div class="low"><div class="gm"><i></i></div><div class="pips"></div></div></div></div>
+      </div>
+      <div class="combo a" hidden></div><div class="combo b" hidden></div>
+      <span id="fps"></span>
+      <div id="call" role="status"></div>
+      <div id="cut" hidden><canvas></canvas><b></b></div>
+    </div>
+    <div id="pad">
+      <div id="stick" aria-label="แผ่นบังคับทิศ"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M50 6l9 12H41zM50 94l9-12H41zM6 50l12-9v18zM94 50l-12-9v18z"/></svg><i id="nub"></i></div>
+      <div id="btns">
+        <button data-b="p" class="p">หมัด<kbd>J</kbd></button><button data-b="k" class="k">เตะ<kbd>K</kbd></button><button data-b="u" class="u"><i></i><span>ไม้ตาย</span><kbd>O</kbd></button>
+        <button data-b="g" class="g">กัน<kbd>L</kbd></button><button data-b="j" class="j">โดด<kbd>W</kbd></button><button data-b="s" class="s"><i></i><span>พิเศษ</span><kbd>I</kbd></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu" hidden>
+    <div id="hero">
+      <header><h1>สังเวียน<br>หิมพานต์</h1><div class="tools"><button id="help" aria-label="วิธีเล่น">?</button><button id="snd" aria-label="เสียง"></button></div></header><p id="air" role="status" hidden></p>
+      <div id="names"><button id="pickA" class="who a"></button><em>VS</em><button id="pickB" class="who b"></button></div>
+    </div>
+    <div id="opts">
+      <div id="modes" role="tablist"></div>
+      <div id="moves"></div>
+      <div id="grid"></div>
+      <div id="extra"></div>
+      <div class="row" id="lvrow"><div id="levels" class="seg" role="group" aria-label="ความยาก"></div></div>
+      <button id="start" class="go"></button>
+    </div>
+  </div>
+  <div id="load" role="status" hidden><b id="lname"></b><span id="lplace"></span><i></i></div>
+  <div id="veil" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
+  <div id="boot">กำลังเปิดสังเวียน…</div>
+</div>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
