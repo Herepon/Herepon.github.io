@@ -207,7 +207,12 @@ function finish(w) {
   } else box(pic(won ? me : foe, 'win'), el('h2', { textContent: won ? 'คุณชนะ!' : 'คุณแพ้' }), el('p', { textContent: `${sim.wins[0]} ต่อ ${sim.wins[1]} ยก` }), btn('สู้อีกรอบ', () => begin(mode, 0)), back);
 }
 
-if ('serviceWorker' in navigator && document.querySelector('link[rel=manifest]') && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+// ป้ายบอกว่าเก็บเกมลงเครื่องครบหรือยัง (มีเฉพาะเวอร์ชันบนเว็บที่เล่นโหมดบินได้)
+if (document.querySelector('link[rel=manifest]')) {
+  const air = $('#air'), say = (t, ok) => { air.textContent = t; air.className = ok ? 'ok' : ''; air.hidden = false; };
+  if (!('serviceWorker' in navigator)) say('เบราว์เซอร์นี้เล่นโหมดบินไม่ได้');
+  else { say('กำลังเก็บเกมลงเครื่อง…'); navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => say('พร้อมเล่นโหมดบิน', true), () => navigator.serviceWorker.controller ? say('พร้อมเล่นโหมดบิน', true) : say('ยังเก็บเกมไม่ได้ ลองเปิดใหม่ตอนมีเน็ต')); }
+}
 window.himmapan = { get sim() { return sim; }, get run() { return run; }, begin, menu, save, tick, drawFight, hud, setPaused: v => paused = v, get views() { return views; } };
 const boot = () => { buildMenu(); $('#menu').hidden = false; menu(); requestAnimationFrame(frame); };
 (document.fonts ? Promise.race([Promise.all(['500 16px Mitr', '600 16px Mitr', '16px Pattaya'].map(f => document.fonts.load(f, 'กA'))), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(boot, boot);
