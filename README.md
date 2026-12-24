@@ -10,5 +10,6 @@ Plain HTML, CSS and JavaScript, with no build step. Every push to `main` deploys
 - `images/`: pictures
 - `himmapan-fight/`: สังเวียนหิมพานต์, an offline-capable fighting game: https://herepon.github.io/himmapan-fight/
 - `himmapan-real/`: the same game with realistic 3D graphics, also offline-capable: https://herepon.github.io/himmapan-real/
+- `fox-run/`: เก้าหางตะลุยแดน, an offline-capable 3D endless runner: https://herepon.github.io/fox-run/
 
 Built with Claude.

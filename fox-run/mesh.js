@@ -1,0 +1,10 @@
+// อ่านหุ่นที่ปั้นไว้ล่วงหน้า (tools/sculpt.py) และกลับซีกให้ครบทั้งหัว
+import * as T from './three.js';
+const cache = {}, LUT = Float32Array.from({ length: 256 }, (_, i) => { const c = i / 255; return c < .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); });
+export const loadMesh = n => cache[n] ||= fetch(`m/${n}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(n))).then(b => {
+  const d = new DataView(b), V = d.getUint32(4, true), I = d.getUint32(8, true), half = d.getUint32(12, true), k = half ? 2 : 1; let o = 16; const P = new Int16Array(b, o, V * 3); o += V * 6; o += V * 6 % 4; const N = new Int8Array(b, o, V * 4), C = new Uint8Array(b, o += V * 4, V * 4), X = new Uint8Array(b, o += V * 4, V * 4), F = new Uint16Array(b, o += V * 4, I);
+  const p = new Float32Array(V * 3 * k), n = new Float32Array(V * 3 * k), c = new Float32Array(V * 3 * k), ao = new Float32Array(V * k), fl = new Float32Array(V * k), jw = new Float32Array(V * k), f = new (V * k > 65535 ? Uint32Array : Uint16Array)(I * k);
+  for (let m = 0; m < k; m++) { const s = m ? -1 : 1; for (let i = 0; i < V; i++) { const j = i + m * V, e = half && X[i * 4 + 2]; p[j * 3] = P[i * 3] / 256; p[j * 3 + 1] = P[i * 3 + 1] / 256; p[j * 3 + 2] = s * P[i * 3 + 2] / 256; n[j * 3] = N[i * 4] / 127; n[j * 3 + 1] = N[i * 4 + 1] / 127; n[j * 3 + 2] = e ? 0 : s * N[i * 4 + 2] / 127; for (let q = 0; q < 3; q++) c[j * 3 + q] = LUT[C[i * 4 + q]]; ao[j] = C[i * 4 + 3] / 255; fl[j] = X[i * 4] / 127; jw[j] = X[i * 4 + 1] / 255; }
+    for (let i = 0; i < I; i += 3) { f[m * I + i] = F[i] + m * V; f[m * I + i + 1] = F[i + (m ? 2 : 1)] + m * V; f[m * I + i + 2] = F[i + (m ? 1 : 2)] + m * V; } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(n, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setAttribute('ao', new T.BufferAttribute(ao, 1)); g.setAttribute('flen', new T.BufferAttribute(fl, 1)); g.setAttribute('jaw', new T.BufferAttribute(jw, 1)); g.setIndex(new T.BufferAttribute(f, 1)); return g;
+});
