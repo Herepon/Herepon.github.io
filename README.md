@@ -12,5 +12,6 @@ Plain HTML, CSS and JavaScript, with no build step. Every push to `main` deploys
 - `himmapan-real/`: the same game with realistic 3D graphics, also offline-capable: https://herepon.github.io/himmapan-real/
 - `fox-run/`: เก้าหางตะลุยแดน, an offline-capable 3D endless runner: https://herepon.github.io/fox-run/
 - `kinnari-fly/`: กินรีเหินเวหา, an offline-capable 3D side-scrolling flying game: https://herepon.github.io/kinnari-fly/
+- `singh-lanka/`: สิงห์ทลายลงกา, an offline-capable 3D action roguelike: https://herepon.github.io/singh-lanka/
 
 Built with Claude.
