@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ศึกยุ้งข้าว</title>
+<meta name="claude:search" content="ศึกยุ้งข้าว เกมวางแผนป้องกันฐาน (tower defense) ฉากบล็อก 3 มิติ ผู้เล่นวางลูกสิงห์ พระเอกของเรื่อง กับเพื่อนอีก 4 ตัว ริมทางเพื่อปกป้องยุ้งข้าวจากกองทัพลูกทศกัณฐ์ ตัวละครวรรณคดีไทยในชุดอวกาศ มี 5 ด่านและโหมดไม่รู้จบ เล่นแนวตั้งบนมือถือ">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8f2b1d">
+<!-- pwa -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ศึกยุ้งข้าว">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- /pwa -->
+<style>
+@font-face{font-family:Mitr;font-weight:400;src:url(mitr-thai-400-normal.woff2);unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Mitr;font-weight:400;src:url(mitr-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Mitr;font-weight:600;src:url(mitr-thai-600-normal.woff2);unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC}
+@font-face{font-family:Mitr;font-weight:600;src:url(mitr-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{color-scheme:light;--red:#8f2b1d;--deep:#6b1d13;--lift:#b23c29;--cream:#fff3d9;--gold:#ffc02e;--ink:#3a160e;
+ --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--red);color:var(--cream);font:400 15px/1.4 Mitr,"Sukhumvit Set",Thonburi,sans-serif;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:manipulation}
+#app{position:fixed;inset:0;margin:auto;max-width:560px;display:flex;flex-direction:column;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+b,h1,h2,strong{font-weight:600}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+#hud{position:relative;display:flex;gap:8px;align-items:center;padding:calc(var(--st) + 6px) 10px 6px;background:var(--red)}
+#hud .stat{display:flex;gap:5px;align-items:center;font-size:18px;font-weight:600;height:44px}
+#hud .stat svg{width:22px;height:22px}
+#hud #wave{flex:1;justify-content:center;font-size:16px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--deep);display:grid;place-items:center;font-weight:600}
+.ico svg{width:20px;height:20px}
+#gap{flex:1;pointer-events:none;position:relative}
+#toast{position:absolute;left:12px;right:12px;bottom:10px;text-align:center}
+#toast span{display:inline-block;background:var(--cream);color:var(--ink);padding:7px 14px;border-radius:12px;max-width:100%}
+#panel{position:relative;background:var(--red);padding:8px 10px calc(var(--sb) + 8px)}
+.row{display:flex;gap:8px;align-items:center}
+#next{flex:1;display:flex;gap:10px;align-items:center;overflow:hidden;height:48px}
+#next span{display:flex;align-items:center;font-size:14px;font-weight:600}
+#next img{width:32px;height:32px;margin-right:4px}
+.go{background:var(--gold);color:var(--ink);font-weight:600;font-size:17px;border-radius:14px;min-height:48px;padding:0 18px;box-shadow:inset 0 -4px 0 #d98f10;white-space:nowrap}
+.go:active,.plain:active{transform:translateY(1px)}
+.go:disabled{background:#c98a6a;box-shadow:none;color:var(--deep)}
+.plain{background:var(--lift);border-radius:14px;min-height:48px;padding:0 14px;font-weight:600}
+.plain:disabled{opacity:.5}
+#cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+.card{position:relative;background:var(--lift);border-radius:12px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4px;overflow:hidden;font-size:13px;line-height:1.25}
+.card img{position:absolute;top:2px;width:43px;height:43px}
+.card .n{white-space:nowrap}.card .p{font-weight:600;color:var(--gold)}
+.card.poor{background:#7e3526}.card.poor img{opacity:.45}.card.poor .p{color:#e7a58f}
+.card.on{background:var(--cream);color:var(--ink)}.card.on .p{color:#a34408}
+.card i{position:absolute;left:0;right:0;bottom:0;background:rgba(40,8,4,.55);height:0}
+#info{display:flex;flex-direction:column;gap:8px;min-height:140px}
+#info img{width:56px;height:56px;background:var(--lift);border-radius:12px}
+#info .t{flex:1;line-height:1.3}#info .t b{font-size:17px}#info .t div{font-size:14px}
+#info .row>button:not(.ico){flex:1}#info .ico{flex:none}
+.sheet{position:absolute;inset:0;display:flex;flex-direction:column}
+#menu h1{margin:0;font-size:52px;line-height:1.15;text-align:center;color:var(--cream);padding-top:calc(var(--st) + 18px);text-shadow:0 3px 0 var(--red),0 0 18px rgba(143,43,29,.55)}
+#menu .fill{flex:1}
+#menu .bottom{background:var(--red);padding:12px 12px calc(var(--sb) + 10px)}
+#levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lv{background:var(--lift);border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:1.3;min-height:104px}
+.lv canvas{width:44px;height:58px;border-radius:6px}
+.lv:disabled{background:#7e3526;color:#dca593}.lv:disabled canvas{opacity:.4}
+.lv .s{color:var(--gold);font-size:13px;letter-spacing:1px}.lv:disabled .s{color:inherit;letter-spacing:0}
+#resume{width:100%;margin-bottom:8px}
+#foot{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px}
+#foot p{flex:1;margin:0}
+.veil{position:absolute;inset:0;background:rgba(60,14,8,.62);display:grid;place-items:center;padding:20px;overflow:auto}
+.box{background:var(--cream);color:var(--ink);border-radius:22px;padding:22px 18px 18px;width:min(100%,340px);display:flex;flex-direction:column;gap:10px;text-align:center}
+.box h2{margin:0;font-size:32px;line-height:1.2}.box p{margin:0}
+.box .plain{background:#ecd3a4}
+.stars{font-size:44px;line-height:1;color:#ffb000;letter-spacing:4px}.stars u{text-decoration:none;color:#e0cda3}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:var(--red);font-size:18px;text-align:center;padding:24px}
+@media(max-height:620px){.card{height:66px}.card img{width:36px;height:36px}.card .n{display:none}#menu h1{font-size:38px}.lv{min-height:0}.lv canvas{height:40px;width:30px}#info{min-height:122px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="สนามเกม"></canvas>
+  <div id="hud" hidden>
+    <div class="stat" aria-label="เงิน"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc02e"/><path d="M9 7h4.5a2.4 2.4 0 0 1 0 5H9zm0 5h5a2.5 2.5 0 0 1 0 5H9zM12 5v14" fill="none" stroke="#8f4a08" stroke-width="1.8"/></svg><span id="coins" class="num"></span></div>
+    <div class="stat" aria-label="กระสอบข้าว"><svg viewBox="0 0 24 24"><path d="M8 3h8l-2 4c5 3 6 7 6 10 0 3-2 4-8 4s-8-1-8-4c0-3 1-7 6-10z" fill="#fff3d9"/><path d="M8 7h8" stroke="#c9432f" stroke-width="2"/></svg><span id="lives" class="num"></span></div>
+    <div class="stat num" id="wave"></div>
+    <button class="ico" id="speed" aria-label="ความเร็ว">1×</button>
+    <button class="ico" id="pause" aria-label="หยุดพัก"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
+  </div>
+  <div id="gap"><div id="toast" role="status"></div></div>
+  <div id="panel" hidden>
+    <div id="shop"><div class="row"><div id="next"></div><button class="go" id="start">ปล่อยคลื่น</button></div><div id="cards"></div></div>
+    <div id="info" hidden></div>
+  </div>
+  <div id="menu" class="sheet" hidden>
+    <h1>ศึกยุ้งข้าว</h1><div class="fill"></div>
+    <div class="bottom"><button class="go" id="resume" hidden></button><div id="levels"></div>
+      <div id="foot"><p id="offline"></p><button class="plain" id="mute"></button></div></div>
+  </div>
+  <div id="veil" class="veil" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+  <div id="load">กำลังเปิดยุ้งข้าว…</div>
+</div>
+<script src="core.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
