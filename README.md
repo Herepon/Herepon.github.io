@@ -8,5 +8,6 @@ Plain HTML, CSS and JavaScript, with no build step. Every push to `main` deploys
 - `css/style.css`: colours and layout
 - `js/main.js`: light and dark button
 - `images/`: pictures
+- `himmapan-fight/`: สังเวียนหิมพานต์, an offline-capable fighting game: https://herepon.github.io/himmapan-fight/
 
 Built with Claude.
