@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>กินรีเหินเวหา</title>
+<meta name="claude:search" content="กินรีเหินเวหา เกมบินมองข้างบนมือถือ นำโดยลูกกินรี กดจอค้างเพื่อบินขึ้น ปล่อยเพื่อร่อนลง หลบสายฟ้าดอกบัว ยิงขนนกใส่โดนัท ชานมไข่มุก ทุเรียน เก็บเหรียญ ขี่เรือหงส์ 12 ด่าน 4 แดน บอส 4 ตัว และโหมดบินไม่รู้จบ ภาพ 3 มิติ เล่นแนวนอน">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1f4a">
+<!-- pwa -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="กินรีเหิน">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- /pwa -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" aria-label="สนามบิน 3 มิติ"></canvas>
+  <div id="flash"></div>
+  <div id="run" hidden>
+    <div id="hud"><div><div id="hearts" aria-label="หัวใจ"></div><span id="coins" class="cn">0</span></div><div id="mid"><div id="prog"><i></i></div><div id="dist" hidden></div><div id="boss" hidden><b></b><u><i></i></u></div></div><button id="pause" class="round" aria-label="หยุดพัก"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button></div>
+    <div id="pw"></div><div id="say" role="status"></div>
+    <div id="hint" hidden><i></i><span>กดจอค้างเพื่อบินขึ้น<br>ปล่อยเพื่อร่อนลง</span></div>
+  </div>
+  <div id="menu" hidden>
+    <header><h1>กินรี<br>เหินเวหา</h1><p id="air" role="status" hidden></p><div class="tools"><button id="help" class="round" aria-label="วิธีเล่น">?</button><button id="snd" class="round" aria-label="เสียง"></button></div></header>
+    <div id="panel"><div class="top"><div id="tabs" role="tablist"><button role="tab" data-t="map">ด่าน</button><button role="tab" data-t="ups">อัปเกรด</button></div><b id="bank" class="cn">0</b></div><div id="map"></div><div id="ups" hidden></div><button id="start" class="go"></button></div>
+  </div>
+  <div id="veil" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
+  <div id="boot"><b>กินรีเหินเวหา</b><u><i></i></u><span id="bootmsg">กำลังโหลด…</span></div>
+</div>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
