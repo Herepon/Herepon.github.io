@@ -14,5 +14,6 @@ Plain HTML, CSS and JavaScript, with no build step. Every push to `main` deploys
 - `kinnari-fly/`: กินรีเหินเวหา, an offline-capable 3D side-scrolling flying game: https://herepon.github.io/kinnari-fly/
 - `singh-lanka/`: สิงห์ทลายลงกา, an offline-capable 3D action roguelike: https://herepon.github.io/singh-lanka/
 - `singh-rahu/`: สิงห์ทลายลงกา 2 ราหูกลืนตะวัน, the sequel to singh-lanka, also offline-capable: https://herepon.github.io/singh-rahu/
+- `singh-spot/`: สิงห์ตาไว, an offline-capable spot-the-difference game: https://herepon.github.io/singh-spot/
 
 Built with Claude.
