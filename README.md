@@ -15,5 +15,6 @@ Plain HTML, CSS and JavaScript, with no build step. Every push to `main` deploys
 - `singh-lanka/`: สิงห์ทลายลงกา, an offline-capable 3D action roguelike: https://herepon.github.io/singh-lanka/
 - `singh-rahu/`: สิงห์ทลายลงกา 2 ราหูกลืนตะวัน, the sequel to singh-lanka, also offline-capable: https://herepon.github.io/singh-rahu/
 - `singh-spot/`: สิงห์ตาไว, an offline-capable spot-the-difference game: https://herepon.github.io/singh-spot/
+- `khu-hu/`: คู่หูหิมพานต์, an offline-capable card-matching memory game: https://herepon.github.io/khu-hu/
 
 Built with Claude.
