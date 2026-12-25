@@ -8,6 +8,7 @@
   --foot: light-dark(#17566b, #04111a);
   --button: light-dark(#0f1f4a, #ffd23f);
   --button-ink: light-dark(#ffffff, #0f1f4a);
+  --games: light-dark(#8fdbe6, #0d4355);
   --wave: light-dark(#2f9fb5, #17627a);
   --rule: light-dark(#0f1f4a, #2f6f86);
 }
@@ -97,6 +98,17 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .thai { font-size: 20px; font-weight: 600; }
 .figure strong { display: block; font: 600 clamp(48px, 7vw, 88px)/1.1 Mitr, sans-serif; }
 
+/* ---------- Games ---------- */
+.games { background: var(--games); padding-block: 72px 88px; }
+.games ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 32px; margin: 40px 0 0; padding: 0; list-style: none; }
+.games a { display: block; text-decoration: none; }
+.games img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 5px solid #0f1f4a; border-radius: 24px; }
+.games h3 { margin-top: 16px; line-height: 1.35; }
+.games span { display: block; }
+.kind { font-weight: 600; }
+.games a:hover img { transform: translateY(-4px); }
+.games a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; }
+
 /* ---------- What I do ---------- */
 .about { padding-block: 80px; }
 .about h2 { margin-bottom: 32px; }
@@ -122,6 +134,16 @@ footer p { font-size: 15px; }
   .work .wrap { grid-template-columns: minmax(0, 1fr); }
   .still { width: min(280px, 82%); }
 }
+@media (max-width: 760px) {
+  /* Two columns; the first game takes a full row so nine fill the grid */
+  .games { padding-block: 56px 64px; }
+  .games ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 32px; }
+  .games li:first-child { grid-column: 1 / -1; }
+  .games li:first-child img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+  .games li:not(:first-child) h3 { font-size: 19px; }
+  .games img { border-width: 4px; border-radius: 20px; }
+  .games span { font-size: 16px; line-height: 1.5; }
+}
 @media (max-width: 480px) {
   header { flex-wrap: wrap; gap: 0 20px; }
   nav { order: 3; width: 100%; }
@@ -130,5 +152,5 @@ footer p { font-size: 15px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .cursor { animation: none; }
-  .button:hover, .still:hover svg { transform: none; }
+  .button:hover, .still:hover svg, .games a:hover img { transform: none; }
 }
