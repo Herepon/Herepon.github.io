@@ -109,6 +109,15 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 .games a:hover img { transform: translateY(-4px); }
 .games a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; }
 
+/* Three columns; the newest game takes a full row and nine fill the rest */
+@media (min-width: 761px) {
+  .games li:first-child { grid-column: 1 / -1; }
+  .games li:first-child a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 40px; }
+  .games li:first-child img { grid-row: 1 / -1; aspect-ratio: 3 / 2; object-position: 50% 55%; }
+  .games li:first-child h3 { grid-column: 2; align-self: end; margin: 0; font-size: 36px; }
+  .games li:first-child span { grid-column: 2; }
+}
+
 /* ---------- What I do ---------- */
 .about { padding-block: 80px; }
 .about h2 { margin-bottom: 32px; }
@@ -135,12 +144,10 @@ footer p { font-size: 15px; }
   .still { width: min(280px, 82%); }
 }
 @media (max-width: 760px) {
-  /* Two columns; the first game takes a full row so nine fill the grid */
+  /* Two columns; ten games fill the grid */
   .games { padding-block: 56px 64px; }
   .games ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 32px; }
-  .games li:first-child { grid-column: 1 / -1; }
-  .games li:first-child img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
-  .games li:not(:first-child) h3 { font-size: 19px; }
+  .games h3 { font-size: 19px; }
   .games img { border-width: 4px; border-radius: 20px; }
   .games span { font-size: 16px; line-height: 1.5; }
 }

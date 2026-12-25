@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ซิ่งหิมพานต์</title>
+<meta name="claude:search" content="ซิ่งหิมพานต์ เกมแข่งรถ 3 มิติ ตัวละครหิมพานต์ 10 ตัว รถและท่าไม้ตายไม่ซ้ำกัน 4 สนาม ป่าหิมพานต์ ตลาดน้ำอวกาศ กรุงลงกาเพลิง สันหลังพญานาค ดริฟต์ เก็บไอเทม แข่งกับคอมพิวเตอร์ 7 คัน เล่นบนมือถือหรือคีย์บอร์ด">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16091f">
+<!-- pwa -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ซิ่งหิมพานต์">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- /pwa -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" aria-label="สนามแข่ง 3 มิติ"></canvas>
+  <div id="run" hidden>
+    <div id="hud"><div id="pos"><b id="place">1</b><span id="lap"></span><span id="gems" class="gm">0</span></div><div id="tr"><svg id="map" viewBox="0 0 100 100" aria-hidden="true"></svg><button id="pause" class="round" aria-label="หยุดพัก"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button></div></div>
+    <div id="cut" hidden><span class="fc"></span><p><small></small><b></b></p></div>
+    <div id="say" role="status"></div><div id="hint" hidden></div>
+    <div id="pad" aria-hidden="true"><svg viewBox="0 0 160 70"><path d="M34 14L12 35L34 56M126 14L148 35L126 56"/></svg><i></i></div>
+    <button id="ult" aria-label="ท่าไม้ตาย"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" class="t"/><circle cx="50" cy="50" r="45" class="f" pathLength="100"/></svg><span class="fc"></span></button>
+    <button id="item" aria-label="ใช้ไอเทม"><span></span></button>
+    <button id="drift" aria-label="ดริฟต์ กดค้างตอนเลี้ยว"><i></i><b>ดริฟต์</b></button>
+  </div>
+  <div id="menu" hidden>
+    <header><div><h1>ซิ่ง<br>หิมพานต์</h1><p id="air" role="status" hidden></p></div><div class="tools"><button id="help" class="round" aria-label="วิธีเล่น">?</button><button id="snd" class="round" aria-label="เสียง"></button><button id="gfx" class="round" aria-label="ความละเอียดภาพ"></button></div></header>
+    <div id="panel"><div id="info"></div><div id="ros" role="listbox" aria-label="เลือกตัวละคร"></div><div class="row"><button id="cup" class="go">แข่งถ้วย 4 สนาม</button><button id="one" class="go alt">สนามเดียว</button></div></div>
+  </div>
+  <div id="veil" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
+  <div id="boot"><b>ซิ่งหิมพานต์</b><u><i></i></u><span id="bootmsg">กำลังโหลด…</span></div>
+</div>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
